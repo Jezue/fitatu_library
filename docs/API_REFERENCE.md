@@ -230,6 +230,3 @@ fails on a camelCase key anywhere else, and on a core result that carries a `sta
 | `constants.py` | Default host, session path and the client profile (`WEB_CLIENT_PROFILE`). |
 | `__main__.py` | The `fitatu-api` command: `login`, `import-session`, `status`, `doctor`, `logout`, `tools`, `call`, `export` and `mcp`. |
 | `_summaries.py`, `_shapes.py`, `_validation.py`, `_files.py` | Private helpers: day summaries, reply shapes, argument checks, the 0600 export file. |
-
-The route-level catalog of the Fitatu app, including routes this library does not call, is in
-[APP_4_17_1_API_CATALOG.md](APP_4_17_1_API_CATALOG.md).

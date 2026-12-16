@@ -503,7 +503,6 @@ it): [docs/AGENTS.md](https://github.com/Jezue/fitatu_library/blob/main/docs/AGE
 - [docs/AGENTS.md](https://github.com/Jezue/fitatu_library/blob/main/docs/AGENTS.md): tools, safe writes, error handling and the MCP server for agents.
 - [docs/PLANNER.md](https://github.com/Jezue/fitatu_library/blob/main/docs/PLANNER.md): the day sync contract, ids, and the result of every diary write.
 - [docs/API_REFERENCE.md](https://github.com/Jezue/fitatu_library/blob/main/docs/API_REFERENCE.md): every public class and method with its stability.
-- [docs/APP_4_17_1_API_CATALOG.md](https://github.com/Jezue/fitatu_library/blob/main/docs/APP_4_17_1_API_CATALOG.md): every route of the Fitatu Android app 4.17.1, from a decompile.
 - [docs/RELEASING.md](https://github.com/Jezue/fitatu_library/blob/main/docs/RELEASING.md): release steps for maintainers.
 - [CHANGELOG.md](https://github.com/Jezue/fitatu_library/blob/main/CHANGELOG.md)
 

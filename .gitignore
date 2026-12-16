@@ -30,9 +30,6 @@ build/
 
 
 
-# Reverse engineering workspace (kept locally, never published)
-apk_decompilation/
-
 # Project specific - credentials / session files
 session_data.json
 fitatu_tokens.json

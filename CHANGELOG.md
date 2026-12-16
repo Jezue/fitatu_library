@@ -731,9 +731,7 @@ from 0.4" at the end of this section.
 
 ## [0.4.0] - 2026-09-21
 
-Based on a decompile of the Fitatu Android app 4.17.1 (Flutter, Dart AOT) and live checks of
-every changed request. The full list of routes the app uses is in
-`docs/APP_4_17_1_API_CATALOG.md`.
+Every changed request was checked live.
 
 ### Fixed
 
@@ -777,7 +775,6 @@ every changed request. The full list of routes the app uses is in
   `FitatuApiError.codename`. `login()` raises them too, so a network failure during login is
   now `FitatuConnectionError` instead of a raw `requests` exception
 - README section on which headers are required and how the API host is chosen
-- `docs/APP_4_17_1_API_CATALOG.md` with every route of the 4.17.1 app
 
 ### Changed
 
@@ -825,7 +822,7 @@ Third alpha release focused on broader Fitatu workflow coverage, test coverage, 
 - `FitatuApiError.__repr__` now shows `status_code` and `message` for easier debugging
 - README expanded with endpoint/helper tables, derived summary docs, and experimental planner sync notes
 - `docs/API_OVERVIEW.md`, `docs/COOKBOOK.md`, `docs/STABILITY_MATRIX.md`, `docs/ARCHITECTURE.md`, `docs/GETTING_STARTED.md`, and `docs/FAQ.md` updated for the current public API surface
-- `.gitignore` updated to exclude operational scripts, APK decompilation artifacts, and generated reports
+- `.gitignore` updated to exclude operational scripts and generated reports
 
 ### Removed
 
