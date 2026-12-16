@@ -5,7 +5,7 @@ from __future__ import annotations
 import inspect
 import uuid
 from copy import deepcopy
-from datetime import date
+from datetime import UTC, date, datetime
 from typing import Any
 from unittest.mock import Mock
 
@@ -802,6 +802,18 @@ class TestMoveAndReplaceDayItem:
         assert payload_items[1]["energy"] == pytest.approx(400.0)
         assert client.last_request_kwargs is not None
         assert client.last_request_kwargs["params"] == {"synchronous": "true"}
+
+    def test_update_stamps_the_row_with_now_in_utc(self) -> None:
+        # The server keeps a re-sent updatedAt; a stale one lets the app's cached day win (#33).
+        day = _day_with_product()
+        day["dietPlan"]["breakfast"]["items"][0]["updatedAt"] = "2026-01-15 07:00:00"
+        client = FakeClient(day)
+        before = datetime.now(UTC).replace(microsecond=0, tzinfo=None)
+        client.planner.update_day_item(TEST_USER, TEST_DAY, meal_type="breakfast", item_id="item-1", measure_quantity=2)
+        [sent] = client.last_sync_payload[TEST_DAY.isoformat()]["dietPlan"]["breakfast"]["items"]
+        stamped = datetime.strptime(sent["updatedAt"], "%Y-%m-%d %H:%M:%S")
+        assert before <= stamped <= datetime.now(UTC).replace(tzinfo=None)
+        assert sent["measureQuantity"] == 2
 
     def test_replace_keeps_an_eaten_row_eaten(self) -> None:
         client = FakeClient(_day_with_product())
