@@ -7,6 +7,16 @@ uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Fixed
+
+- `create_recipe` (client and `FitatuLibrary`) no longer fills the recipe's preparation steps with
+  "1. automation" when none are given; it sends them empty, as the `create_recipe` tool already did.
+
+### Changed
+
+- The package description: "Unofficial Python client and MCP server for your own Fitatu food
+  diary — for scripts and AI assistants."
+
 ## [0.6.1] - 2026-12-17
 
 ### Fixed
