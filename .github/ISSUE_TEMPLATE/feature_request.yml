@@ -20,5 +20,4 @@ body:
     attributes:
       label: Where it is in Fitatu
       description: |
-        The screen in the app, and the route if you know it (docs/APP_4_17_1_API_CATALOG.md lists
-        the routes the Android app uses). Leave out personal values.
+        The screen in the app, and the route if you know it. Leave out personal values.
