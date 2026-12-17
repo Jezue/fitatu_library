@@ -12,6 +12,7 @@
 ![License](https://img.shields.io/badge/license-MIT-green)
 ![CI](https://github.com/Jezue/fitatu_library/actions/workflows/ci.yml/badge.svg)
 [![Fitatu MCP on mcprush](https://mcprush.com/badge/fitatu-mcp/score.svg)](https://mcprush.com/to/fitatu-mcp?ref=badge)
+[![fitatu-api MCP server on Glama](https://glama.ai/mcp/servers/Jezue/fitatu_library/badges/score.svg)](https://glama.ai/mcp/servers/Jezue/fitatu_library)
 
 An unofficial Python client for the API of [Fitatu](https://www.fitatu.com), the calorie
 counter, built to be driven by AI agents and scripts. It reads and writes the food diary,
