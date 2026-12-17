@@ -5,7 +5,7 @@ from __future__ import annotations
 import logging
 import secrets
 import uuid
-from datetime import date, datetime
+from datetime import UTC, date, datetime
 from typing import Any, cast
 
 from ._shapes import as_dict, as_dict_list, read_reply
@@ -104,7 +104,8 @@ class PlannerModule:
 
     @staticmethod
     def _now_timestamp() -> str:
-        return datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+        """Now in UTC, in the format the app and the server stamp rows with."""
+        return datetime.now(UTC).strftime("%Y-%m-%d %H:%M:%S")
 
     @staticmethod
     def normalize_meal_key(meal_type: str) -> str:
@@ -950,7 +951,9 @@ class PlannerModule:
         ``item_id`` is the row's ``planDayDietItemId`` (found in any meal); a ``productId``
         works only when exactly one row of ``meal_type`` has it. The row is re-sent in full
         (the server replaces rows as a whole), so fields you do not touch, ``eaten``
-        included, keep their values. ``patch`` (a dict) sets other fields of the row, but
+        included, keep their values, and ``updatedAt`` is set to now (UTC) so the Fitatu app
+        does not overwrite the change with its older copy of the day. ``patch`` (a dict) sets
+        other fields of the row, but
         not its identity or food: ``planDayDietItemId``, ``deletedAt``, ``foodType``,
         ``productId`` and ``recipeId`` are refused (a different food is a remove plus an
         add), and its ``measureQuantity`` must be > 0 like ``measure_quantity``.
@@ -986,7 +989,9 @@ class PlannerModule:
             if value is not None
         }
         updates_applied.update(patch)
-        sync_response = self._upsert_rows(user_id, day, {actual_meal_key: [{**row, **updates_applied}]})
+        # The server keeps the updatedAt it is sent; an old one lets the app's cached copy of the day win.
+        stamped = {**row, **updates_applied, "updatedAt": self._now_timestamp()}
+        sync_response = self._upsert_rows(user_id, day, {actual_meal_key: [stamped]})
 
         reloaded = self._locate_row(
             self.get_day(user_id, day), str(before_item.get("planDayDietItemId") or item_id), meal_type=meal_key
