@@ -396,7 +396,7 @@ class TestCatalogWrites:
         lib.add_user_dish_via_api(name="Miska", items=items, cooking_time=3, serving=2)
 
         kwargs = client.create_recipe.call_args.kwargs
-        assert (kwargs["cooking_time"], kwargs["serving"], kwargs["recipe_description"]) == (3, "2", "1. automation")
+        assert (kwargs["cooking_time"], kwargs["serving"], kwargs["recipe_description"]) == (3, "2", "")
 
 
 class TestSearchFood:

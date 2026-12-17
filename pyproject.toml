@@ -5,7 +5,7 @@ build-backend = "hatchling.build"
 [project]
 name = "fitatu-api"
 dynamic = ["version"]
-description = "Unofficial Python API client for Fitatu — built for AI agents and automation."
+description = "Unofficial Python client and MCP server for your own Fitatu food diary — for scripts and AI assistants."
 readme = "README.md"
 requires-python = ">=3.11"
 license = "MIT"

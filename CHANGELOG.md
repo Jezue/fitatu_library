@@ -7,6 +7,18 @@ uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [0.6.2] - 2026-12-17
+
+### Fixed
+
+- `create_recipe` (client and `FitatuLibrary`) no longer fills the recipe's preparation steps with
+  "1. automation" when none are given; it sends them empty, as the `create_recipe` tool already did.
+
+### Changed
+
+- The package description: "Unofficial Python client and MCP server for your own Fitatu food
+  diary — for scripts and AI assistants."
+
 ## [0.6.1] - 2026-12-17
 
 ### Fixed
@@ -872,7 +884,8 @@ Initial packaged repository extracted from the workspace integration code.
 - initial test suite for public API and resilience behavior
 - project metadata, MIT license, README, and contributor docs
 
-[Unreleased]: https://github.com/Jezue/fitatu_library/compare/v0.6.1...HEAD
+[Unreleased]: https://github.com/Jezue/fitatu_library/compare/v0.6.2...HEAD
+[0.6.2]: https://github.com/Jezue/fitatu_library/compare/v0.6.1...v0.6.2
 [0.6.1]: https://github.com/Jezue/fitatu_library/compare/v0.6.0...v0.6.1
 [0.6.0]: https://github.com/Jezue/fitatu_library/releases/tag/v0.6.0
 [0.5.1]: https://github.com/Jezue/fitatu_library/compare/v0.5.0...v0.5.1

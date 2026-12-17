@@ -913,7 +913,7 @@ class FitatuApiClient:
         categories: list[Any] | None = None,
         cooking_time: int | None = 2,
         preparation_time: str = "",
-        recipe_description: str = "1. automation",
+        recipe_description: str = "",
         serving: str = "1",
         shared: bool = False,
         tags: list[Any] | None = None,
