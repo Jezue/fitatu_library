@@ -1,0 +1,17 @@
+{
+  "name": "fitatu",
+  "version": "0.6.2",
+  "description": "Unofficial Fitatu calorie counter: read and log food, weight, water and workouts, check calories and macros left. Log in once with `uvx --from fitatu-api fitatu-api login` first.",
+  "mcpServers": {
+    "fitatu": {
+      "command": "uvx",
+      "args": [
+        "--python",
+        ">=3.11",
+        "--from",
+        "fitatu-api[mcp]",
+        "fitatu-mcp"
+      ]
+    }
+  }
+}

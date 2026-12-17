@@ -1,0 +1,34 @@
+{
+  "name": "fitatu",
+  "version": "0.6.2",
+  "description": "Unofficial Fitatu calorie counter for Claude Code: read and log food, weight, water and workouts, check calories and macros left, set goals and get weekly reports. Log in once with `uvx --from fitatu-api fitatu-api login` first.",
+  "author": {
+    "name": "Jezue",
+    "url": "https://github.com/Jezue"
+  },
+  "homepage": "https://github.com/Jezue/fitatu_library",
+  "repository": "https://github.com/Jezue/fitatu_library",
+  "license": "MIT",
+  "keywords": [
+    "fitatu",
+    "calories",
+    "nutrition",
+    "food diary",
+    "mcp",
+    "kalorie",
+    "dieta"
+  ],
+  "mcpServers": {
+    "fitatu": {
+      "command": "uvx",
+      "args": [
+        "--python",
+        ">=3.11",
+        "--from",
+        "fitatu-api[mcp]",
+        "fitatu-mcp"
+      ]
+    }
+  },
+  "icon": "docs/assets/logo.png"
+}
