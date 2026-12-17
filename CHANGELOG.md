@@ -9,6 +9,11 @@ uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Fixed
 
+- `update_day_item` (and the `update_item` tool) sets the row's `updatedAt` to now. It re-sent
+  the old one, which the server keeps, so the Fitatu app overwrote the change with its cached copy
+  of the day the next time it opened it ([#33](https://github.com/Jezue/fitatu_library/issues/33)).
+- Rows the library stamps (`updatedAt`, and `deletedAt` of removed rows and activities) use UTC,
+  like the app and the server. They used the machine's local time.
 - `skills/fitatu-diary/SKILL.md` no longer tells an agent on another machine to listen on
   `0.0.0.0` and send the token over plain HTTP: it keeps the default loopback address and reaches
   it through an SSH tunnel or an HTTPS reverse proxy. docs/AGENTS.md shows the SSH tunnel too.

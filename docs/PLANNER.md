@@ -18,8 +18,11 @@ replayed by the offline tests (`tests/fixtures/api_recording.json`, see
   with only `activities` keeps the day's food rows too.
 - A row is replaced as a whole. Fields you do not send fall back to the server's defaults: a
   row re-sent without `eaten` comes back with `eaten: false`.
-- A row sent with `deletedAt` (`"YYYY-MM-DD HH:MM:SS"`) disappears from the day GET. There is no
-  DELETE route for diary rows.
+- A row sent with `deletedAt` (`"YYYY-MM-DD HH:MM:SS"`, UTC) disappears from the day GET. There
+  is no DELETE route for diary rows.
+- The server stamps `updatedAt` (UTC) only when a row is added; on a re-send it keeps the
+  `updatedAt` it is sent. A change sent with the old stamp is lost once the Fitatu app opens the
+  day it had cached: the app syncs its older copy back.
 - A row id belongs to one day: sent again into another meal it moves the row there, and the
   same id on another day is another row. Sending the id of a deleted row brings the row back.
   Any UUID of version 1 is taken, also one made from a hash with no real time in it, and a meal
@@ -235,7 +238,7 @@ with open("menu.json", "w", encoding="utf-8") as file:
 
 `update_day_item(user_id, day, *, meal_type, item_id, measure_quantity=None, measure_id=None,
 eaten=None, name=None, source=None, patch=None)` changes the given fields and re-sends the row
-in full. `patch` sets other row fields in camelCase; it may not set `planDayDietItemId`,
+in full, with `updatedAt` set to now (UTC). `patch` sets other row fields in camelCase; it may not set `planDayDietItemId`,
 `deletedAt`, `foodType`, `productId` or `recipeId` (a different food is a removal plus an add).
 Quantities must be greater than 0.
 
