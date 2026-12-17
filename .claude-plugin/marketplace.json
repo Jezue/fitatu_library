@@ -1,0 +1,15 @@
+{
+  "name": "fitatu",
+  "description": "fitatu-api's Claude Code plugin: the Fitatu calorie counter (unofficial).",
+  "owner": {
+    "name": "Jezue",
+    "url": "https://github.com/Jezue"
+  },
+  "plugins": [
+    {
+      "name": "fitatu",
+      "source": "./",
+      "description": "Unofficial Fitatu calorie counter: the fitatu-mcp tools and the fitatu-diary skill."
+    }
+  ]
+}
