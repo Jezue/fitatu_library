@@ -147,6 +147,14 @@ fitatu-api login
 claude mcp add fitatu --scope user -- fitatu-mcp   # fitatu-mcp --read-only: the read tools only
 ```
 
+Or as a plugin, with the server and the `fitatu-diary` skill in one step (after
+`uvx --from fitatu-api fitatu-api login`):
+
+```bash
+claude plugin install fitatu --marketplace Jezue/fitatu_library   # Claude Code; in a session: /plugin install fitatu --marketplace Jezue/fitatu_library
+gemini extensions install https://github.com/Jezue/fitatu_library   # Gemini CLI
+```
+
 `fitatu-mcp --http` serves the same tools over HTTP, with a token, for n8n, another computer or
 Docker (the repository has a `Dockerfile`):
 [docs/AGENTS.md](https://github.com/Jezue/fitatu_library/blob/main/docs/AGENTS.md#remote-http-and-docker).

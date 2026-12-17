@@ -75,6 +75,9 @@ def test_the_offline_example_in_agents_md_runs(monkeypatch: pytest.MonkeyPatch, 
 def test_server_json_is_this_version_and_the_readme_claims_its_name() -> None:
     server = json.loads((ROOT / "server.json").read_text(encoding="utf-8"))
     assert (server["version"], [package["version"] for package in server["packages"]]) == (__version__, [__version__])
+    plugin = json.loads((ROOT / ".claude-plugin" / "plugin.json").read_text(encoding="utf-8"))
+    extension = json.loads((ROOT / "gemini-extension.json").read_text(encoding="utf-8"))
+    assert (plugin["version"], extension["version"]) == (__version__, __version__)  # docs/RELEASING.md, step 2
     # The MCP Registry accepts the PyPI package only when its README carries this line.
     assert f"<!-- mcp-name: {server['name']} -->" in (ROOT / "README.md").read_text(encoding="utf-8")
 

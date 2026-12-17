@@ -48,8 +48,9 @@ re-run on its own.
    first, tests that pin its recorded values (the totals in `tests/test_scripts.py`) need updating.
 2. Set `__version__` in `src/fitatu_api/__init__.py`; the package version is read from it.
    Set the same version twice in `server.json` (`version` and the package's `version`) and in
-   `skills/fitatu-diary/SKILL.md` (`metadata.version`, once the skill matches the release);
-   `tests/test_docs.py` fails until they match.
+   `skills/fitatu-diary/SKILL.md` (`metadata.version`, once the skill matches the release), and
+   the `version` of `.claude-plugin/plugin.json` and `gemini-extension.json`; `tests/test_docs.py`
+   fails until they match.
 3. In `CHANGELOG.md`, rename `## [Unreleased]` to `## [X.Y.Z] - YYYY-MM-DD` and update the link
    references at the bottom of the file (`[X.Y.Z]` to the release tag, `[Unreleased]` to
    `compare/vX.Y.Z...HEAD`).

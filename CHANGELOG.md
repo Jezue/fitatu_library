@@ -7,6 +7,14 @@ uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Added
+
+- A Claude Code plugin (`.claude-plugin/`: the `fitatu-mcp` server and the `fitatu-diary` skill),
+  installed with `claude plugin install fitatu --marketplace Jezue/fitatu_library`, and a Gemini
+  CLI extension (`gemini-extension.json`), installed with
+  `gemini extensions install https://github.com/Jezue/fitatu_library`. Both run the server with
+  `uvx`, so they need `fitatu-api login` first.
+
 ## [0.6.2] - 2026-12-17
 
 ### Fixed
