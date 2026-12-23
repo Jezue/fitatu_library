@@ -1,7 +1,7 @@
 # fitatu-mcp over Streamable HTTP, for n8n or another computer: docs/AGENTS.md#remote-http-and-docker.
 # docker build -t fitatu-mcp . && docker run -e FITATU_MCP_TOKEN -v fitatu-data:/data -p 127.0.0.1:8765:8765 fitatu-mcp
 # The base image is pinned to a digest; Dependabot (.github/dependabot.yml) proposes updates.
-FROM python:3.15-slim@sha256:08a4c22c92b79ec821a7ad49768480039ee5b7accac3955228e75366e30abc8e
+FROM python:3.15-slim@sha256:614f36057c9e5cc2d5e0f537d9e6986170e27bc010d05aefe969ab3e11da9f5f
 ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 PIP_NO_CACHE_DIR=1 PIP_DISABLE_PIP_VERSION_CHECK=1 \
     FITATU_SESSION=/data/session.json
 WORKDIR /src
