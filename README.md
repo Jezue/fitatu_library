@@ -14,6 +14,8 @@
 [![Fitatu MCP on mcprush](https://mcprush.com/badge/fitatu-mcp/score.svg)](https://mcprush.com/to/fitatu-mcp?ref=badge)
 [![fitatu-api MCP server on Glama](https://glama.ai/mcp/servers/Jezue/fitatu_library/badges/score.svg)](https://glama.ai/mcp/servers/Jezue/fitatu_library)
 
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-jezue-fitatu-library-6cb8f2e2/badge.svg)](https://www.tensorblock.co/mcp/servers/github-jezue-fitatu-library-6cb8f2e2)
+
 An unofficial Python client for the API of [Fitatu](https://www.fitatu.com), the calorie
 counter, built to be driven by AI agents and scripts. It reads and writes the food diary,
 activities, body measurements and water, reads and sets goals, and reads summaries and the food
